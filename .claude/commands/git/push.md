@@ -4,10 +4,13 @@ Push committed changes to GitHub with error handling.
 
 ## Steps
 
-1. Push to origin main
+1. Detect current branch and push
 ```bash
-git push origin main
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+git push origin $BRANCH
 ```
+   - Dynamically detects current branch (main, master, develop, etc.)
+   - Pushes to matching remote branch
 
 2. Handle push result
    - **Success**: Proceed to step 4
@@ -17,9 +20,10 @@ git push origin main
        ```bash
        git pull --rebase
        ```
-     - Retry push:
+     - Retry push with current branch:
        ```bash
-       git push origin main
+       BRANCH=$(git rev-parse --abbrev-ref HEAD)
+       git push origin $BRANCH
        ```
      - If still fails, report error and stop
    

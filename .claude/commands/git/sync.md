@@ -1,8 +1,15 @@
 # Full GitHub Sync Workflow
 
-Complete end-to-end GitHub push workflow: stage, commit, verify auth, setup remote, and push.
+Complete end-to-end GitHub push workflow: initialize git, stage, commit, verify auth, setup remote, and push.
 
 ## Steps
+
+**Step 0: Pre-flight Checks**
+- Check if git repository exists: `git rev-parse --git-dir`
+  - If missing: initialize with `git init`
+  - If exists: continue
+- Verify GitHub CLI authentication: `gh auth status`
+  - If not authenticated: suggest `gh auth login`
 
 **Step 1: Stage changes**
 - Execute `git:stage` command
@@ -26,12 +33,17 @@ Complete end-to-end GitHub push workflow: stage, commit, verify auth, setup remo
 - Execute `git:remote-setup` command
 - Confirm remote is configured with correct URL
 
-**Step 5: Push to GitHub**
+**Step 5: Create GitHub repository (if needed)**
+- Check if repository exists on GitHub: `gh api repos/$OWNER/$REPO`
+  - If exists: continue to step 6
+  - If not found: offer to create with `gh repo create $REPO --public --source=. --remote=origin`
+
+**Step 6: Push to GitHub**
 - Execute `git:push` command
 - Handle any non-fast-forward errors
 - Confirm push succeeded
 
-**Step 6: Confirm success**
+**Step 7: Confirm success**
 ```bash
 git log --oneline -3
 git remote -v
